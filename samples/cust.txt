@@ -1,0 +1,49 @@
+CUSTOMER DATABASE - CONFIDENTIAL
+=================================
+
+Customer Records for Q4 2024
+
+Record 1:
+Name: Anita Desai
+Email: anita.desai@email.com
+Phone: 9123456789
+Address: 123 MG Road, Bangalore
+Aadhaar: 1111 2222 3333
+PAN: ABCXY1234Z
+Account Type: Premium
+
+Record 2:
+Name: Rohan Mehta
+Email: rohan.mehta@gmail.com
+Contact: +91-8234567890
+Location: Mumbai, Maharashtra
+Aadhaar Number: 4444 5555 6666
+PAN Card: DEFGH5678A
+Status: Active
+
+Record 3:
+Customer Name: Kavya Iyer
+Email ID: kavya.iyer@yahoo.com
+Mobile: 7345678901
+Residential Address: Chennai, Tamil Nadu
+Aadhaar: 7777-8888-9999
+PAN: IJKLM9012B
+Membership: Gold
+
+Record 4:
+Full Name: Deepak Agarwal
+Email: deepak.agarwal@hotmail.com
+Phone Number: 6456789012
+City: Delhi
+Aadhaar ID: 0000 1111 2222
+PAN Number: NOPQR3456C
+Category: Silver
+
+Record 5:
+Name: Shreya Joshi
+Email: shreya.joshi@outlook.com
+Mobile Number: 5567890123
+Location: Pune
+Aadhaar: 3333-4444-5555
+PAN: STUVW7890D
+Plan: Basic

@@ -1,0 +1,8 @@
+Employee_ID,Full_Name,Email_Address,Phone_Number,Aadhaar_Number,PAN_Number,Department,Salary
+EMP001,Rajesh Kumar,rajesh.kumar@company.com,9876543210,1234 5678 9012,ABCDE1234F,IT,75000
+EMP002,Priya Sharma,priya.sharma@company.com,8765432109,2345 6789 0123,FGHIJ5678K,HR,65000
+EMP003,Amit Singh,amit.singh@company.com,7654321098,3456 7890 1234,KLMNO9012P,Finance,80000
+EMP004,Sunita Patel,sunita.patel@company.com,6543210987,4567 8901 2345,QRSTU3456V,Marketing,70000
+EMP005,Vikram Gupta,vikram.gupta@company.com,5432109876,5678 9012 3456,WXYZB7890A,Operations,68000
+EMP006,Meera Reddy,meera.reddy@company.com,+91 9876512345,6789 0123 4567,CDEFG1234H,IT,72000
+EMP007,Arjun Nair,arjun.nair@company.com,8765409123,7890 1234 5678,HIJKL5678M,Sales,67000

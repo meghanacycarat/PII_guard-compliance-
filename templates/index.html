@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PII Guard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        .nav {
+            background: #34495e;
+            padding: 1rem 2rem;
+            display: flex;
+            gap: 2rem;
+            border-bottom: 2px solid #2c3e50;
+        }
+        
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav a:hover {
+            background: #2c3e50;
+        }
+        
+        .nav a.active {
+            background: #4361ee;
+        }
+        
+        /* Page Content */
+        .page-content {
+            padding: 2rem;
+            min-height: 500px;
+        }
+        
+        /* Home Page - Centered Layout */
+        .home-page {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Upload and Global Action Panels */
+        .panel {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            margin-bottom: 2rem;
+        }
+        
+        .upload-section h3, .global-action h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .upload-area {
+            border: 2px dashed #adb5bd;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+            background: #ffffff;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: #4361ee;
+            background: #f8fafc;
+        }
+        
+        .file-input {
+            margin: 1rem 0;
+            padding: 0.5rem;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            width: 100%;
+        }
+        
+        .file-formats {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 0.5rem;
+        }
+        
+        /* Global Action Section */
+        .global-action {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .global-action-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .action-select {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            background: white;
+            font-size: 1rem;
+        }
+        
+        .apply-btn {
+            background: #4361ee;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .apply-btn:hover {
+            background: #3a56d4;
+        }
+        
+        /* PII Options Table */
+        .pii-options {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 1rem;
+        }
+        
+        .pii-options th {
+            background: #4361ee;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .pii-options td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .pii-options tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .pii-options tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: #4361ee;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: background 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .btn-primary:hover {
+            background: #3a56d4;
+        }
+        
+        .download-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        
+        .download-btn:hover {
+            background: #218838;
+        }
+        
+        /* Checkboxes */
+        input[type="checkbox"] {
+            transform: scale(1.2);
+            margin-right: 0.5rem;
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #6c757d;
+            display: none;
+        }
+        
+        .spinner {
+            width: 2rem;
+            height: 2rem;
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #4361ee;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Other Pages */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .preview-content, .report-content, .about-content {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            margin-top: 1rem;
+        }
+        
+        .preview-item, .report-item {
+            background: white;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .result-text {
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e9ecef;
+        }
+        
+        .processing-status {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .processing-status.show {
+            display: block;
+        }
+
+        /* Styles for CLI code blocks in About page */
+        .about-content pre {
+            background-color: #e9ecef;
+            padding: 1rem;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ced4da;
+        }
+        
+        .about-content code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #333;
+        }
+        
+        .about-content h4 {
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .global-action-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PII Guard</h1>
+            <div class="subtitle">Protect Your Personal Identifiable Information</div>
+        </div>
+        
+        <div class="nav">
+            <a class="nav-link active" data-page="home">Home</a>
+            <a class="nav-link" data-page="preview">Preview</a>
+            <a class="nav-link" data-page="report">Report</a>
+            <a class="nav-link" data-page="about">About Us</a>
+        </div>
+        
+        <div class="page-content">
+            <div id="home-page" class="page active">
+                <div class="home-page">
+                    <div class="panel">
+                        <div class="upload-section">
+                            <h3>1. Upload File</h3>
+                            <p class="file-formats">(formats - csv, txt)</p>
+                            <div class="upload-area">
+                                <input type="file" id="fileInput" class="file-input" accept=".txt,.csv">
+                                <button class="btn-primary" onclick="processFile()">Process File</button>
+                            </div>
+                        </div>
+                        
+                        <div class="loading" id="loading">
+                            <div class="spinner"></div>
+                            <p>Processing your file...<br><small>This may take a moment</small></p>
+                        </div>
+                        
+                        <div class="processing-status" id="processingStatus">
+                            ✓ File processed successfully! Now select actions below.
+                        </div>
+                    </div>
+                    
+                    <div class="panel">
+                        <div class="global-action">
+                            <h3>2. Select Actions & Apply</h3>
+                            <div class="global-action-row">
+                                <select id="globalAction" class="action-select">
+                                    <option value="none">None</option>
+                                    <option value="mask">Mask</option>
+                                    <option value="remove">Remove</option>
+                                    <option value="anonymize">Anonymize</option>
+                                    <option value="ignore">Ignore</option>
+                                </select>
+                                <button class="apply-btn" onclick="applyGlobalAction()">Apply to Selected & Preview</button>
+                            </div>
+                            <small>Select PII types below, apply an action, and view the preview.</small>
+                            
+                            <table class="pii-options">
+                                <thead>
+                                    <tr>
+                                        <th>PII Type</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><input type="checkbox" name="piiOption" value="name" data-type="Name"> Name</td>
+                                        <td><span class="action-display" id="action-name">None</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" name="piiOption" value="email" data-type="Email"> Email</td>
+                                        <td><span class="action-display" id="action-email">None</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" name="piiOption" value="phone" data-type="Phone"> Phone No.</td>
+                                        <td><span class="action-display" id="action-phone">None</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" name="piiOption" value="aadhaar" data-type="Aadhaar"> Aadhaar</td>
+                                        <td><span class="action-display" id="action-aadhaar">None</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" name="piiOption" value="pan" data-type="PAN"> PAN</td>
+                                        <td><span class="action-display" id="action-pan">None</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" name="piiOption" value="voter_id" data-type="Voter ID"> Voter ID</td>
+                                        <td><span class="action-display" id="action-voter_id">None</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" name="piiOption" value="driving_license" data-type="Driving License"> Driving License</td>
+                                        <td><span class="action-display" id="action-driving_license">None</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" name="piiOption" value="passport" data-type="Passport"> Passport No.</td>
+                                        <td><span class="action-display" id="action-passport">None</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="preview-page" class="page">
+                <h2>File Preview</h2>
+                <div class="preview-content">
+                    <div class="preview-item">
+                        <h4>Original Content</h4>
+                        <div class="result-text" id="preview-original">
+                            No file processed yet. Go to Home to upload a file.
+                        </div>
+                    </div>
+                    <div class="preview-item">
+                        <h4>Processed Content</h4>
+                        <div class="result-text" id="preview-processed">
+                            No file processed yet. Go to Home to upload a file.
+                        </div>
+                    </div>
+                    <button class="download-btn" onclick="downloadFromPreview()">Download Processed File</button>
+                </div>
+            </div>
+            
+            <div id="report-page" class="page">
+                <h2>Processing Report</h2>
+                <div class="report-content">
+                    <div class="report-item">
+                        <h4>File Information</h4>
+                        <div id="report-file-info">
+                            <p>No processing report available. Process a file first.</p>
+                        </div>
+                    </div>
+                    <div class="report-item">
+                        <h4>PII Detection Summary</h4>
+                        <div id="report-summary">
+                            <p>No PII detected yet.</p>
+                        </div>
+                    </div>
+                    <div class="report-item">
+                        <h4>Detailed Breakdown & Actions</h4>
+                        <div id="report-actions">
+                            <p>No actions applied yet.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="download-btn" onclick="downloadReport()">Download Full Report</button>
+            </div>
+            
+            <div id="about-page" class="page">
+                <h2>About PII Guard</h2>
+                <div class="about-content">
+                    <h3>Our Mission</h3>
+                    <p>PII Guard is designed to protect your Personal Identifiable Information by detecting and processing sensitive data in your files. We help individuals and organizations maintain privacy compliance and data security.</p>
+                    
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li><strong>Multi-format Support:</strong> Process CSV and TXT files.</li>
+                        <li><strong>Advanced PII Detection:</strong> Identify names, emails, phone numbers, Aadhaar, and more.</li>
+                        <li><strong>Flexible Processing:</strong> Choose from mask, remove, anonymize, or ignore actions.</li>
+                        <li><strong>Detailed Reports:</strong> Get comprehensive processing summaries with PII counts.</li>
+                    </ul>
+
+                    <h3>For Developers: PyRedact-MV CLI Tool 🛡️</h3>
+                    <p>For power users and automation, we offer <strong>PyRedact-MV</strong>, a professional command-line tool that brings the full power of PII Guard directly to your terminal.</p>
+                    
+                    <h4>Core Features</h4>
+                    <ul>
+                        <li><strong>Comprehensive Detection:</strong> Finds a wide range of global and Indian-specific PII.</li>
+                        <li><strong>Flexible Input:</strong> Scan a single CSV file or an entire directory.</li>
+                        <li><strong>Selective Scanning:</strong> Choose to scan for all PII types or only the ones you specify.</li>
+                        <li><strong>User-Friendly:</strong> Built with clear instructions, progress bars, and a helpful `--help` menu.</li>
+                    </ul>
+
+                    <h4>Quick Start</h4>
+                    <p>To get started, install the tool from PyPI using pip:</p>
+                    <pre><code>pip install pyredact-mv</code></pre>
+
+                    <p>To see all available commands, run:</p>
+                    <pre><code>pyredact-mv --help</code></pre>
+
+                    <h4>Example Usage</h4>
+                    <p>Scan a single file and save the results to a default 'output' folder:</p>
+                    <pre><code>pyredact-mv --input path/to/your_data.csv</code></pre>
+
+                    <p>Scan an entire directory of CSV files:</p>
+                    <pre><code>pyredact-mv --input-dir path/to/your_files</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFileContent = '';
+        let processedContent = '';
+        let currentFileName = '';
+        let latestReport = null;
+        let piiActions = {
+            name: 'none',
+            email: 'none',
+            phone: 'none',
+            aadhaar: 'none',
+            pan: 'none',
+            voter_id: 'none',
+            driving_license: 'none',
+            passport: 'none'
+        };
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const pageId = this.getAttribute('data-page');
+                navigateToPage(pageId);
+            });
+        });
+
+        function navigateToPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            document.querySelector(`.nav-link[data-page="${pageId}"]`).classList.add('active');
+            
+            if (pageId === 'preview') updatePreviewPage();
+            else if (pageId === 'report') updateReportPage();
+        }
+
+        function updatePreviewPage() {
+            document.getElementById('preview-original').textContent = currentFileContent || 'No file processed yet. Go to Home to upload a file.';
+            document.getElementById('preview-processed').textContent = processedContent || 'No file processed yet. Go to Home to upload a file.';
+        }
+
+        function updateReportPage() {
+            const fileInfoElement = document.getElementById('report-file-info');
+            const summaryElement = document.getElementById('report-summary');
+            const actionsElement = document.getElementById('report-actions');
+            
+            if (!latestReport) {
+                fileInfoElement.innerHTML = '<p>No processing report available. Process a file first.</p>';
+                summaryElement.innerHTML = '<p>No PII detected yet.</p>';
+                actionsElement.innerHTML = '<p>No actions applied yet.</p>';
+                return;
+            }
+            
+            fileInfoElement.innerHTML = `
+                <p><strong>File Name:</strong> ${currentFileName || 'Unknown'}</p>
+                <p><strong>File Size:</strong> ${currentFileContent.length} characters</p>
+                <p><strong>Processing Date:</strong> ${new Date().toLocaleString()}</p>
+                <p><strong>Status:</strong> <span style="color: #28a745;">✓ Completed</span></p>
+            `;
+            
+            const totalPiiFound = latestReport.metrics.total_pii_found;
+            summaryElement.innerHTML = `<p><strong>Total PII Instances Found:</strong> ${totalPiiFound}</p>`;
+
+            const piiCounts = latestReport.metrics.pii_counts || {};
+            const piiTypeMapReverse = {
+                'NAME': 'Name', 'EMAIL': 'Email', 'PHONE_NUMBER': 'Phone No.', 'AADHAAR': 'Aadhaar',
+                'PAN': 'PAN', 'VOTER_ID': 'Voter ID', 'DRIVING_LICENSE': 'Driving License', 'PASSPORT': 'Passport No.'
+            };
+            const piiKeyMapReverse = {
+                'NAME': 'name', 'EMAIL': 'email', 'PHONE_NUMBER': 'phone', 'AADHAAR': 'aadhaar',
+                'PAN': 'pan', 'VOTER_ID': 'voter_id', 'DRIVING_LICENSE': 'driving_license', 'PASSPORT': 'passport'
+            };
+
+            let actionsHTML = `
+                <table class="pii-options" style="margin-top:0;">
+                    <thead>
+                        <tr>
+                            <th>PII Type</th>
+                            <th>Count Found</th>
+                            <th>Action Applied</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            if (totalPiiFound > 0) {
+                Object.keys(piiCounts).forEach(piiType => {
+                    const count = piiCounts[piiType];
+                    const jsKey = piiKeyMapReverse[piiType];
+                    const action = jsKey ? piiActions[jsKey] : 'none';
+                    const displayName = piiTypeMapReverse[piiType] || piiType;
+                    actionsHTML += `
+                        <tr>
+                            <td>${displayName}</td>
+                            <td>${count}</td>
+                            <td>${action.charAt(0).toUpperCase() + action.slice(1)}</td>
+                        </tr>
+                    `;
+                });
+                actionsHTML += '</tbody></table>';
+                actionsElement.innerHTML = actionsHTML;
+            } else {
+                actionsElement.innerHTML = '<p>No PII was detected in the file based on the selected types.</p>';
+            }
+        }
+
+        async function applyGlobalAction() {
+            const globalAction = document.getElementById('globalAction').value;
+            const checkboxes = document.querySelectorAll('input[name="piiOption"]:checked');
+            
+            if (checkboxes.length === 0) {
+                alert('Please select at least one PII type to apply the action.');
+                return;
+            }
+            
+            checkboxes.forEach(checkbox => {
+                const piiType = checkbox.value;
+                piiActions[piiType] = globalAction;
+                document.getElementById(`action-${piiType}`).textContent = globalAction.charAt(0).toUpperCase() + globalAction.slice(1);
+            });
+            
+            if (document.getElementById('fileInput').files.length > 0) {
+                alert(`Applied "${globalAction}" action to ${checkboxes.length} selected PII type(s). Reprocessing file...`);
+                await processFile(); // Await the reprocessing
+                navigateToPage('preview'); // Navigate AFTER processing is complete
+            } else {
+                alert(`Applied "${globalAction}" action to ${checkboxes.length} selected PII type(s). Upload a file to see the result.`);
+            }
+        }
+
+        async function processFile() {
+            const fileInput = document.getElementById('fileInput');
+            const loading = document.getElementById('loading');
+            const processingStatus = document.getElementById('processingStatus');
+            
+            if (!fileInput.files.length) {
+                alert('Please select a file first.');
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            currentFileName = file.name;
+            
+            const piiTypeMap = {
+                name: 'NAME', email: 'EMAIL', phone: 'PHONE_NUMBER', aadhaar: 'AADHAAR',
+                pan: 'PAN', voter_id: 'VOTER_ID', driving_license: 'DRIVING_LICENSE', passport: 'PASSPORT'
+            };
+            const selectedTypes = Object.keys(piiActions)
+                .filter(key => piiActions[key] !== 'none')
+                .map(key => piiTypeMap[key]);
+
+            loading.style.display = 'block';
+            processingStatus.classList.remove('show');
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('piiTypes', JSON.stringify(selectedTypes));
+
+            try {
+                const response = await fetch('/process', { method: 'POST', body: formData });
+                if (!response.ok) throw new Error(`Server error: ${response.statusText}`);
+                const data = await response.json();
+                if (data.error) throw new Error(data.error);
+
+                currentFileContent = await file.text();
+                latestReport = data.report;
+
+                // Apply frontend actions for a consistent display, as backend only masks.
+                processedContent = currentFileContent;
+                Object.keys(piiActions).forEach(piiType => {
+                    const action = piiActions[piiType];
+                    if (action !== 'none' && action !== 'ignore') {
+                        processedContent = applyPIIAction(processedContent, piiType, action);
+                    }
+                });
+
+                loading.style.display = 'none';
+                processingStatus.classList.add('show');
+                updatePreviewPage();
+                updateReportPage();
+                
+            } catch (error) {
+                loading.style.display = 'none';
+                alert('An error occurred: ' + error.message);
+                console.error(error);
+            }
+        }
+
+        function applyPIIAction(content, piiType, action) {
+            const patterns = {
+                name: /\b[A-Z][a-z]+ [A-Z][a-z]+\b/g,
+                email: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g,
+                phone: /(\+91\s?)?[6-9]\d{4}[\s-]?\d{5}/g,
+                aadhaar: /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g,
+                pan: /[A-Z]{5}\d{4}[A-Z]{1}/g,
+                voter_id: /\b[A-Z]{3}\d{7}\b/g,
+                driving_license: /\b[A-Z]{2}[-\s]?\d{2}[-\s]?(?:[A-Z0-9]){4,11}\b/g,
+                passport: /\b[A-Z]\d{7}\b/g
+            };
+            if (!patterns[piiType]) return content;
+
+            return content.replace(patterns[piiType], match => {
+                switch (action) {
+                    case 'mask': return maskPII(match, piiType);
+                    case 'remove': return '';
+                    case 'anonymize': return anonymizePII(match, piiType);
+                    default: return match;
+                }
+            });
+        }
+
+        function maskPII(value, type) {
+            switch (type) {
+                case 'name': return value.split(' ')[0] + ' XXX';
+                case 'email': const [user, domain] = value.split('@'); return user.substring(0, 3) + 'XXX@' + domain;
+                case 'phone': return value.replace(/\d/g, (m, i) => i < value.length - 3 ? 'X' : m);
+                case 'aadhaar': return value.substring(0, 4) + 'XXXX' + value.substring(8);
+                case 'pan': return value.substring(0, 2) + 'XXX' + value.substring(5);
+                case 'voter_id': return value.substring(0, 3) + 'XXXX' + value.substring(7);
+                case 'driving_license': return value.length > 9 ? value.substring(0, 5) + 'X'.repeat(value.length - 9) + value.slice(-4) : 'XXXXXXXXXX';
+                case 'passport': return value.substring(0, 1) + 'XXXX' + value.substring(5);
+                default: return value;
+            }
+        }
+
+        function anonymizePII(value, type) {
+            switch (type) {
+                case 'name': return 'Anonymous';
+                case 'email': return 'anonymous@example.com';
+                case 'phone': return 'XXXXXXXXXX';
+                case 'aadhaar': return 'XXXX-XXXX-XXXX';
+                case 'pan': return 'XXXXX0000X';
+                case 'voter_id': return 'XXX0000000';
+                case 'driving_license': return 'XX-XX-XXXX-XXXXXXX';
+                case 'passport': return 'X0000000';
+                default: return value;
+            }
+        }
+
+        function downloadFromPreview() {
+            downloadProcessedFile();
+        }
+
+        function downloadProcessedFile() {
+            if (!processedContent) {
+                alert('No processed content to download.');
+                return;
+            }
+            const blob = new Blob([processedContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'processed_' + currentFileName;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+
+        function downloadReport() {
+            if (!latestReport) {
+                alert('No report available. Process a file first.');
+                return;
+            }
+            const reportText = document.getElementById('report-actions').innerText;
+            const reportContent = `
+PII Guard Processing Report
+============================
+File Name: ${currentFileName}
+Processed On: ${new Date().toLocaleString()}
+Total PII Found: ${latestReport.metrics.total_pii_found}
+---
+${reportText}
+`;
+            const blob = new Blob([reportContent.trim()], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `pii_report_${currentFileName}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                currentFileName = file.name;
+                document.getElementById('processingStatus').classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
